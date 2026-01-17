@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyanfeWorld - Order via WhatsApp</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="gradient-bg">
+        <div class="header-container">
+            <h1 class="logo">
+    <img src="images/logo.png" alt="Abulkhair Shopping Logo" class="logo-img">
+    <span>Abulkhair_Shopping</span>
+</h1>
+
+            <button onclick="showCart()" class="cart-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count" class="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Progress Steps -->
+    <div class="progress-container">
+        <div class="progress-steps">
+            <div id="step1-indicator" class="step-indicator active">1</div>
+            <div class="step-line"></div>
+            <div id="step2-indicator" class="step-indicator">2</div>
+            <div class="step-line"></div>
+            <div id="step3-indicator" class="step-indicator">3</div>
+            <div class="step-line"></div>
+            <div id="step4-indicator" class="step-indicator">4</div>
+        </div>
+        <div class="step-labels">
+            <span>Products</span>
+            <span>Details</span>
+            <span>Review</span>
+            <span>Send</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Step 1: Products -->
+        <section id="step1" class="fade-in">
+            <h2 class="section-title">Choose Your Products</h2>
+            <div id="products-grid" class="products-grid">
+                <!-- Products will be inserted here -->
+            </div>
+            <div class="continue-container">
+                <button onclick="goToStep(2)" id="continue-btn" class="continue-btn" disabled>
+                    Continue to Details <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 2: Customer Details -->
+        <section id="step2" class="hidden fade-in">
+            <h2 class="section-title">Your Details</h2>
+            <div class="form-container">
+                <div class="form-card">
+                    <form id="customer-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" id="customer-name" class="form-input" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone Number *</label>
+                                <input type="tel" id="customer-phone" class="form-input" placeholder="+234 xxx xxx xxxx" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label">Email</label>
+                                <input type="email" id="customer-email" class="form-input" placeholder="john@example.com">
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label">Delivery Address *</label>
+                                <textarea id="customer-address" class="form-textarea" rows="3" placeholder="123 Main St, City, State" required></textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label">Special Instructions</label>
+                                <textarea id="special-instructions" class="form-textarea" rows="2" placeholder="Any special requests or notes..."></textarea>
+                            </div>
+                        </div>
+                    </form>
+                    <div class="button-group">
+                        <button onclick="goToStep(1)" class="btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button onclick="validateAndContinue()" class="btn-primary">
+                            Review Order <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 3: Review Order -->
+        <section id="step3" class="hidden fade-in">
+            <h2 class="section-title">Review Your Order</h2>
+            <div class="form-container">
+                <div class="form-card">
+                    <!-- Customer Info Summary -->
+                    <div class="review-section">
+                        <h3 class="review-title"><i class="fas fa-user"></i> Customer Details</h3>
+                        <div id="review-customer-info"></div>
+                    </div>
+                    
+                    <!-- Order Items -->
+                    <div class="review-section">
+                        <h3 class="review-title"><i class="fas fa-shopping-bag"></i> Order Items</h3>
+                        <div id="review-items"></div>
+                    </div>
+                    
+                    <!-- Total -->
+                    <div class="review-total">
+                        <span>Total Amount:</span>
+                        <span id="review-total" class="review-total-amount"></span>
+                    </div>
+
+                    <div class="button-group">
+                        <button onclick="goToStep(2)" class="btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button onclick="goToStep(4)" class="btn-primary">
+                            Confirm <i class="fas fa-check"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 4: Send to WhatsApp -->
+        <section id="step4" class="hidden fade-in">
+            <div class="form-container">
+                <div class="form-card success-container">
+                    <div class="success-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h2 class="success-title">Ready to Send!</h2>
+                    <p class="success-message">
+                        Click the button below to send your order directly to our WhatsApp. 
+                        A new window will open with your order details pre-filled. 
+                        Just tap send and we'll receive your order instantly!
+                    </p>
+                    
+                    <button onclick="submitOrder()" id="submit-btn" class="submit-btn">
+                        <i class="fab fa-whatsapp"></i> Send Order to WhatsApp
+                    </button>
+                    
+                    <span onclick="goToStep(3)" class="back-link">
+                        <i class="fas fa-arrow-left"></i> Go Back
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 5: Order Confirmed -->
+        <section id="step5" class="hidden fade-in">
+            <div class="form-container">
+                <div class="form-card success-container">
+                    <div class="success-icon confirmed-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2 class="success-title">Order Submitted!</h2>
+                    <p class="success-message">
+                        Your order has been sent to our WhatsApp. We'll contact you shortly to confirm your order and delivery details.
+                    </p>
+                    
+                    <div style="background: #f3f4f6; padding: 1.5rem; border-radius: 0.75rem; margin-bottom: 2rem;">
+                        <p style="margin-bottom: 0.5rem;"><strong>Order ID:</strong> <span id="order-id-display"></span></p>
+                        <p><strong>Total:</strong> <span id="order-total-display"></span></p>
+                    </div>
+                    
+                    <button onclick="startNewOrder()" class="btn-primary" style="padding: 1rem 2rem;">
+                        <i class="fas fa-shopping-bag"></i> Place Another Order
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" class="cart-overlay" onclick="hideCart()"></div>
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+            <button onclick="hideCart()" class="cart-close">&times;</button>
+        </div>
+        <div id="cart-items" class="cart-items">
+            <!-- Cart items will be inserted here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total" class="cart-total-amount">₦0</span>
+            </div>
+            <button onclick="hideCart(); goToStep(2);" id="checkout-btn" class="checkout-btn" disabled>
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast success">
+        <i class="fas fa-check-circle"></i> <span id="toast-message">Item added to cart!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
